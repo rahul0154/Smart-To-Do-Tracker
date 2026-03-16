@@ -1,0 +1,5 @@
+{
+    "require": {
+        "nativephp/mobile": "^3.0"
+    }
+}

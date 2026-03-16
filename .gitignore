@@ -1,0 +1,44 @@
+# --- Laravel/PHP Core ---
+/vendor
+.env
+.env.backup
+.env.production
+composer.lock
+package-lock.json
+/public/storage
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+.phpunit.result.cache
+
+# --- SQLite (Crucial for Mobile) ---
+# We ignore the actual DB data so your personal tasks don't sync to Git
+/database/*.sqlite
+/database/*.sqlite-journal
+
+# --- NativePHP Specific ---
+# These folders contain the heavy-duty PHP runtimes and build tools
+/nativephp/bin
+/nativephp/dist
+/nativephp/storage
+/nativephp/runtime
+.nativephp.env
+
+# --- Android / Mobile Specific ---
+# Build artifacts and local SDK configs
+.gradle
+/build
+/app/build
+/captures
+local.properties
+.cxx
+*.keystore
+!debug.keystore
+
+# --- IDE & OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
