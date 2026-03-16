@@ -1,90 +1,173 @@
-# **Smart To-Do Tracker**
+# **Smart To-Do Tracker (NativePHP Android Demo)**
 
-A lightweight **mobile-friendly task management application** built to demonstrate the capabilities of a PHP framework.  
-The project showcases routing, MVC architecture, CRUD operations, filtering, and relational data handling.
+Smart To-Do Tracker is a **mobile task management demo application** built with **PHP using NativePHP for Android**.  
+The goal of this project is to demonstrate how a PHP application can run as a **native Android mobile application** while still using familiar PHP architecture patterns such as routing, controllers, models, and views.
 
-This project is designed primarily as a **framework demo application**, not a production system.
+This project is designed as a **demo application** to showcase NativePHP capabilities including:
+
+* Mobile UI rendering  
+* Local database usage  
+* API-style routing  
+* CRUD operations  
+* Mobile interactions
 
 ---
 
-# **Features**
+# **What is NativePHP?**
+
+NativePHP allows developers to build **native mobile or desktop applications using PHP**.  
+Instead of building separate Android applications with Java/Kotlin, developers can use PHP with web technologies while NativePHP handles the native packaging and runtime.
+
+Key benefits:
+
+* Write application logic in PHP  
+* Use familiar MVC patterns  
+* Package the application as a **native Android APK**  
+* Access local storage and device capabilities
+
+---
+
+# **Application Features**
 
 ## **Task Management**
 
+Users can manage their daily tasks easily.
+
+Features:
+
 * Create new tasks  
-* Assign a **category**  
-* Assign a **priority level**  
-* Mark tasks as **completed**  
+* Assign **category**  
+* Assign **priority**  
+* Mark tasks as completed  
 * Delete tasks  
-* Filter tasks by:  
-  * Status (All / Pending / Completed)  
-  * Category  
-  * Priority
+* Filter tasks
 
-## **Category Management**
+Task filters include:
 
-* Create categories  
-* Edit categories  
-* Delete categories  
-* Assign color labels for UI display
+* All tasks  
+* Pending tasks  
+* Completed tasks  
+* Filter by category  
+* Filter by priority
+
+---
 
 ## **Task Priority**
 
-Each task can have a priority level:
+Each task has a priority level:
 
-* Low  
-* Medium  
-* High
+| Priority | Description |
+| ----- | ----- |
+| Low | Non-urgent tasks |
+| Medium | Normal tasks |
+| High | Important or urgent tasks |
 
-Priority helps demonstrate **data filtering and sorting features** in the framework.
+This feature helps demonstrate **filtering and sorting functionality**.
+
+---
+
+## **Category Management**
+
+Categories allow tasks to be organized.
+
+Features:
+
+* Create category  
+* Edit category  
+* Delete category  
+* Assign color labels for mobile UI
+
+Example categories:
+
+| Category | Color |
+| ----- | ----- |
+| Work | Blue |
+| Personal | Green |
+| Shopping | Orange |
 
 ---
 
 # **Application Screens**
 
-### **Task Dashboard**
+## **1\. Task Dashboard**
 
-Displays all tasks with filtering options.
+Main screen of the application.
 
-Functions available:
+Features:
 
-* Add task  
-* Mark complete  
-* Delete task  
+* View all tasks  
 * Filter tasks  
-* View task category and priority
+* See task category  
+* See task priority  
+* Mark tasks complete  
+* Delete tasks
 
-### **Add Task**
+Filters available:
 
-Create a new task with:
+All | Pending | Done
 
-* Title  
-* Category  
-* Priority
+---
 
-### **Category Manager**
+## **2\. Add Task Screen**
 
-Manage categories used for tasks.
+Users can create a new task.
 
-Functions:
+Fields:
 
-* Add category  
-* Edit category  
-* Delete category
+Task Title
+
+Category
+
+Priority
+
+Add Button
+
+Example:
+
+Task: Fix login bug
+
+Category: Work
+
+Priority: High
+
+---
+
+## **3\. Category Manager**
+
+Manage task categories.
+
+Features:
+
+Add Category
+
+Edit Category
+
+Delete Category
 
 ---
 
 # **Database Schema**
 
+The application uses a **local SQLite database** bundled with the mobile app.
+
+---
+
 ## **Tasks Table**
 
-tasks  
-\-----  
-id  
-title  
-category\_id  
-priority  
-status  
+tasks
+
+\-----
+
+id
+
+title
+
+category\_id
+
+priority
+
+status
+
 created\_at
 
 Field description:
@@ -93,7 +176,7 @@ Field description:
 | ----- | ----- |
 | id | Primary key |
 | title | Task title |
-| category\_id | Linked category |
+| category\_id | Category reference |
 | priority | low / medium / high |
 | status | 0 \= pending, 1 \= completed |
 | created\_at | Task creation timestamp |
@@ -102,11 +185,16 @@ Field description:
 
 ## **Categories Table**
 
-categories  
-\----------  
-id  
-name  
-color  
+categories
+
+\----------
+
+id
+
+name
+
+color
+
 created\_at
 
 Field description:
@@ -115,53 +203,85 @@ Field description:
 | ----- | ----- |
 | id | Primary key |
 | name | Category name |
-| color | Category label color |
+| color | Category color label |
 | created\_at | Creation timestamp |
 
 ---
 
-# **Folder Structure**
+# **Project Folder Structure**
 
-smart-todo/  
-│  
-├── index.php  
-├── routes.php  
-│  
-├── config/  
-│   └── database.php  
-│  
-├── controllers/  
-│   ├── TaskController.php  
-│   └── CategoryController.php  
-│  
-├── models/  
-│   ├── Task.php  
-│   └── Category.php  
-│  
-├── views/  
-│   ├── tasks/  
-│   │   ├── list.php  
-│   │   └── create.php  
-│   │  
-│   └── categories/  
-│       └── manage.php  
-│  
-└── assets/  
-    ├── css/  
-    └── js/
+smart-todo-nativephp/
+
+│
+
+├── app/
+
+│   ├── Controllers/
+
+│   │   ├── TaskController.php
+
+│   │   └── CategoryController.php
+
+│   │
+
+│   ├── Models/
+
+│   │   ├── Task.php
+
+│   │   └── Category.php
+
+│
+
+├── routes/
+
+│   └── web.php
+
+│
+
+├── resources/
+
+│   ├── views/
+
+│   │   ├── tasks/
+
+│   │   └── categories/
+
+│   │
+
+│   ├── css/
+
+│   └── js/
+
+│
+
+├── database/
+
+│   └── migrations/
+
+│
+
+├── nativephp/
+
+│   └── android/
+
+│
+
+└── public/
+
+    └── index.php
 
 ---
 
-# **Architecture**
+# **Application Architecture**
 
-The application follows a simplified **MVC pattern**.
+The application follows an **MVC architecture**.
 
-| Layer | Responsibility |
+| Layer | Purpose |
 | ----- | ----- |
-| Routes | Map URL requests to controllers |
-| Controllers | Handle business logic |
-| Models | Handle database operations |
-| Views | Render the user interface |
+| Routes | Map mobile requests to controllers |
+| Controllers | Handle application logic |
+| Models | Database interaction |
+| Views | Render mobile UI |
 
 ---
 
@@ -169,23 +289,31 @@ The application follows a simplified **MVC pattern**.
 
 ## **Task Routes**
 
-GET    /tasks  
-POST   /tasks  
-PUT    /tasks/{id}/complete  
+GET    /tasks
+
+POST   /tasks
+
+PUT    /tasks/{id}/complete
+
 DELETE /tasks/{id}
+
+---
 
 ## **Category Routes**
 
-GET    /categories  
-POST   /categories  
-PUT    /categories/{id}  
+GET    /categories
+
+POST   /categories
+
+PUT    /categories/{id}
+
 DELETE /categories/{id}
 
 ---
 
 # **Filtering Examples**
 
-Filter by status:
+Filter pending tasks:
 
 /tasks?status=pending
 
@@ -199,61 +327,67 @@ Filter by priority:
 
 ---
 
-# **Example Task JSON**
+# **Example API Response**
 
-Example API response:
+Example task JSON response:
 
-{  
-  "id": 5,  
-  "title": "Fix login bug",  
-  "category": "Work",  
-  "priority": "High",  
-  "status": "Pending"  
+{
+
+  "id": 5,
+
+  "title": "Fix login bug",
+
+  "category": "Work",
+
+  "priority": "High",
+
+  "status": "Pending"
+
 }
 
 ---
 
-# **Priority Levels**
+# **Running the Application**
 
-| Priority | Description |
-| ----- | ----- |
-| Low | Non-urgent tasks |
-| Medium | Normal tasks |
-| High | Important or urgent tasks |
+### **1\. Install dependencies**
 
-Priority helps demonstrate **sorting and filtering capabilities**.
+composer install
+
+### **2\. Run development server**
+
+php artisan serve
+
+### **3\. Run NativePHP Android build**
+
+php artisan native:android
+
+This will package the project into a **native Android application**.
 
 ---
 
 # **Demo Flow**
 
-Suggested demo steps:
+Suggested demonstration steps:
 
-1. Create a category "Work"  
-2. Add a task "Fix login bug"  
-3. Set priority to **High**  
-4. Mark the task complete  
+1. Create category **Work**  
+2. Add task **Fix login bug**  
+3. Set priority **High**  
+4. Mark task completed  
 5. Filter tasks by **Completed**  
-6. Filter tasks by **Priority: High**
+6. Filter tasks by **Priority**
 
-This demonstrates:
+This demo highlights:
 
-* Routing  
-* Database CRUD  
-* Relationships  
-* Filtering  
-* Mobile UI rendering
+* PHP mobile development  
+* CRUD operations  
+* Data relationships  
+* Mobile UI rendering  
+* NativePHP Android packaging
 
 ---
 
 # **Purpose**
 
-This project is intentionally small and simple to clearly demonstrate:
+This application exists to demonstrate how **PHP can be used to build native mobile applications** using NativePHP.
 
-* PHP routing  
-* MVC structure  
-* Database interactions  
-* REST-style endpoints  
-* Mobile-friendly UI
-
-It serves as a **reference implementation for the PHP framework demo**.
+It highlights how developers can reuse their existing PHP knowledge while building **mobile applications for Android**.
